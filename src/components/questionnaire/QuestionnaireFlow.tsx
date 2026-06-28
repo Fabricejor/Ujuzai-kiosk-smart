@@ -255,21 +255,20 @@ export const QuestionnaireFlow = () => {
             animate={{ opacity: 1, x: 0 }}
             className="flex flex-col w-full px-2 pb-10"
           >
-            <div className="mb-6 mt-2 text-left">
-              <h2 className="text-2xl font-bold text-petrol mb-1">Suggestions IA ✨</h2>
-              <p className="text-sm text-petrol/60 font-medium leading-relaxed">
-                Nous avons des suggestions pour améliorer votre CV
-              </p>
-            </div>
-            
-            <div className="flex items-center justify-start mb-6 -mt-2">
-              <div className="relative w-20 h-20 rounded-full bg-gradient-to-br from-gold/20 to-petrol/10 p-2 shadow-inner border border-white/50">
+            <div className="mb-6 mt-2 flex items-center gap-4 text-left">
+              <div className="relative w-28 h-28 shrink-0">
                 <Image 
                   src="/images/suggestions IA.png" 
                   alt="Robot IA" 
                   fill
-                  className="object-contain drop-shadow-md p-1"
+                  className="object-contain"
                 />
+              </div>
+              <div className="flex flex-col">
+                <h2 className="text-2xl font-bold text-petrol mb-1">Suggestions IA ✨</h2>
+                <p className="text-sm text-petrol/60 font-medium leading-relaxed">
+                  Nous avons des suggestions pour améliorer votre CV
+                </p>
               </div>
             </div>
 
