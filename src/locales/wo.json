@@ -1,0 +1,25 @@
+{
+  "step": "Sox {{current}} ci {{total}}",
+  "touchToSpeak": "Laal ngir wax",
+  "orType": "mbaa bind sa tontu",
+  "placeholder": "Bind fi...",
+  "prev": "Li weesu",
+  "next": "Li top",
+  "lang_FR": "FR",
+  "lang_EN": "EN",
+  "lang_WO": "WO",
+  "questions": {
+    "1": "Naka nga tudd?",
+    "2": "Ban numérow téléphone nga yor?",
+    "3": "Fan nga dëkk?",
+    "4": "Ban diplôme nga mujje am?",
+    "5": "Lan mooy sa liggéey?"
+  },
+  "labels": {
+    "1": "Tur",
+    "2": "Téléphone",
+    "3": "Dëkkuwaay",
+    "4": "Diplôme",
+    "5": "Liggéey"
+  }
+}

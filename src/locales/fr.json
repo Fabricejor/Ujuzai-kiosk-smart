@@ -1,0 +1,25 @@
+{
+  "step": "Étape {{current}} sur {{total}}",
+  "touchToSpeak": "Touchez pour parler",
+  "orType": "ou tapez votre réponse",
+  "placeholder": "Écrire ici...",
+  "prev": "Précédent",
+  "next": "Suivant",
+  "lang_FR": "FR",
+  "lang_EN": "EN",
+  "lang_WO": "WO",
+  "questions": {
+    "1": "Quel est votre nom complet ?",
+    "2": "Quel est votre numéro de téléphone ?",
+    "3": "Quelle est votre adresse ?",
+    "4": "Quel est votre dernier diplôme obtenu ?",
+    "5": "Quelle est votre profession ?"
+  },
+  "labels": {
+    "1": "Nom",
+    "2": "Téléphone",
+    "3": "Adresse",
+    "4": "Diplôme",
+    "5": "Profession"
+  }
+}

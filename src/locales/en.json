@@ -1,0 +1,25 @@
+{
+  "step": "Step {{current}} of {{total}}",
+  "touchToSpeak": "Touch to speak",
+  "orType": "or type your answer",
+  "placeholder": "Type here...",
+  "prev": "Previous",
+  "next": "Next",
+  "lang_FR": "FR",
+  "lang_EN": "EN",
+  "lang_WO": "WO",
+  "questions": {
+    "1": "What is your full name?",
+    "2": "What is your phone number?",
+    "3": "What is your address?",
+    "4": "What is your highest degree obtained?",
+    "5": "What is your profession?"
+  },
+  "labels": {
+    "1": "Name",
+    "2": "Phone",
+    "3": "Address",
+    "4": "Degree",
+    "5": "Profession"
+  }
+}
