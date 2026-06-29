@@ -23,11 +23,11 @@ export const SummaryBlock: React.FC<SummaryBlockProps> = ({ icon: Icon, label, v
   };
 
   return (
-    <div className="w-full mb-3 relative p-[1.5px] bg-gradient-to-br from-petrol/60 via-petrol/30 to-gold/70 rounded-[28px] shadow-sm">
+    <div className="w-full mb-3 shadow-sm">
       <GlassButton
         type="button"
-        glassColor="rgba(255, 255, 255, 0.85)"
-        className="w-full h-auto min-h-[72px] p-0 border-none rounded-[26px] text-left cursor-default"
+        glassColor="transparent"
+        className="w-full h-auto min-h-[72px] p-0 border-[1.5px] border-petrol dark:border-gold rounded-[28px] text-left cursor-default backdrop-blur-md bg-transparent"
         contentClassName="flex items-center justify-between w-full h-full px-5 py-3"
       >
         <div className="flex items-center gap-4 flex-1 overflow-hidden">
@@ -38,7 +38,7 @@ export const SummaryBlock: React.FC<SummaryBlockProps> = ({ icon: Icon, label, v
 
           {/* Text Content */}
           <div className="flex flex-col flex-1 min-w-0 pr-4">
-            <span className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-0.5">
+            <span className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-0.5">
               {label}
             </span>
             {isEditing ? (
@@ -47,11 +47,11 @@ export const SummaryBlock: React.FC<SummaryBlockProps> = ({ icon: Icon, label, v
                 value={editValue}
                 onChange={(e) => setEditValue(e.target.value)}
                 onKeyDown={handleKeyDown}
-                className="w-full bg-white/50 border border-gold/50 rounded px-2 py-1 text-sm text-petrol font-semibold focus:outline-none focus:ring-1 focus:ring-gold"
+                className="w-full bg-white/50 dark:bg-black/20 border border-gold/50 rounded px-2 py-1 text-sm text-petrol dark:text-gold font-semibold focus:outline-none focus:ring-1 focus:ring-gold"
                 autoFocus
               />
             ) : (
-              <span className="text-sm font-bold text-petrol truncate">
+              <span className="text-sm font-bold text-petrol dark:text-gold truncate">
                 {value || "-"}
               </span>
             )}
@@ -70,12 +70,12 @@ export const SummaryBlock: React.FC<SummaryBlockProps> = ({ icon: Icon, label, v
               setIsEditing(true);
             }
           }}
-          className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/5 transition-colors shrink-0 cursor-pointer"
+          className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 transition-colors shrink-0 cursor-pointer"
         >
           {isEditing ? (
-            <Check className="w-4 h-4 text-green-600" />
+            <Check className="w-4 h-4 text-green-600 dark:text-green-400" />
           ) : (
-            <Pencil className="w-3.5 h-3.5 text-gray-400 hover:text-gold transition-colors" />
+            <Pencil className="w-3.5 h-3.5 text-gray-400 dark:text-gold/70 hover:text-gold dark:hover:text-gold transition-colors" />
           )}
         </div>
       </GlassButton>

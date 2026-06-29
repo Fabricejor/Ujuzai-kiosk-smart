@@ -19,30 +19,40 @@ export default function Home() {
   return (
     <TranslationProvider>
       <Toaster position="top-center" />
-      <div className="h-[100dvh] bg-gray-50 dark:bg-[#09090b] font-sans relative overflow-hidden selection:bg-petrol selection:text-white">
+      <div className="h-[100dvh] bg-gray-50 dark:bg-[#090a0f] font-sans relative overflow-hidden selection:bg-petrol selection:text-white">
         
-        {/* Animated Background Light Waves */}
+        {/* Animated Background Light Waves (Dark Mode Version) */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           {/* Wave 1: Petrol Blue */}
           <motion.div
             animate={{
-              y: ["-10%", "10%", "-10%"],
-              x: ["-5%", "10%", "-5%"],
-              scale: [1, 1.1, 1],
+              y: ["-20%", "20%", "-20%"],
+              x: ["-10%", "30%", "-10%"],
+              scale: [1, 1.3, 1],
             }}
-            transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute top-[-20%] left-[-10%] w-[120%] h-[120%] bg-petrol/10 dark:bg-petrol/5 blur-[120px] rounded-full"
+            transition={{ duration: 25, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute top-[-30%] left-[-20%] w-[140%] h-[140%] bg-petrol/20 blur-[140px] rounded-[100%] mix-blend-screen"
           />
           
           {/* Wave 2: Gold */}
           <motion.div
             animate={{
-              y: ["10%", "-10%", "10%"],
-              x: ["10%", "-5%", "10%"],
-              scale: [1.1, 1, 1.1],
+              y: ["20%", "-20%", "20%"],
+              x: ["30%", "-10%", "30%"],
+              scale: [1.2, 1, 1.2],
             }}
-            transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute bottom-[-20%] right-[-10%] w-[120%] h-[120%] bg-gold/10 dark:bg-gold/5 blur-[120px] rounded-full"
+            transition={{ duration: 30, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute bottom-[-30%] right-[-20%] w-[140%] h-[140%] bg-gold/15 blur-[140px] rounded-[100%] mix-blend-screen"
+          />
+          
+          {/* Wave 3: Center ambient light */}
+          <motion.div
+            animate={{
+              opacity: [0.3, 0.6, 0.3],
+              scale: [1, 1.1, 1],
+            }}
+            transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute top-[20%] left-[20%] w-[60%] h-[60%] bg-petrol/10 blur-[100px] rounded-full mix-blend-screen"
           />
         </div>
 

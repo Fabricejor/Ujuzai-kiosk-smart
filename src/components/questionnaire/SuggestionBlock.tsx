@@ -19,11 +19,11 @@ export const SuggestionBlock: React.FC<SuggestionBlockProps> = ({
   onActionClick 
 }) => {
   return (
-    <div className="w-full mb-3 relative p-[1.5px] bg-gradient-to-br from-petrol/60 via-petrol/30 to-gold/70 rounded-[28px] shadow-sm">
+    <div className="w-full mb-3 shadow-sm">
       <GlassButton
         type="button"
-        glassColor="rgba(255, 255, 255, 0.85)"
-        className="w-full h-auto min-h-[72px] p-0 border-none rounded-[26px] text-left cursor-default"
+        glassColor="transparent"
+        className="w-full h-auto min-h-[72px] p-0 border-[1.5px] border-petrol dark:border-gold rounded-[28px] text-left cursor-default backdrop-blur-md bg-transparent"
         contentClassName="flex items-center justify-between w-full h-full px-5 py-3"
       >
         <div className="flex items-center gap-4 flex-1 overflow-hidden">
@@ -34,10 +34,10 @@ export const SuggestionBlock: React.FC<SuggestionBlockProps> = ({
 
           {/* Text Content */}
           <div className="flex flex-col flex-1 min-w-0 pr-2">
-            <span className="text-sm font-bold text-petrol truncate">
+            <span className="text-sm font-bold text-petrol dark:text-gold truncate">
               {title}
             </span>
-            <span className="text-xs font-medium text-gray-500 truncate mt-0.5">
+            <span className="text-xs font-medium text-gray-500 dark:text-gray-400 truncate mt-0.5">
               {description}
             </span>
           </div>
@@ -51,15 +51,15 @@ export const SuggestionBlock: React.FC<SuggestionBlockProps> = ({
                 e.stopPropagation();
                 if (onActionClick) onActionClick();
               }}
-              className="px-3 py-1.5 rounded-full bg-petrol/5 hover:bg-petrol/10 border border-petrol/20 text-xs font-semibold text-petrol transition-colors"
+              className="px-3 py-1.5 rounded-full bg-petrol/5 dark:bg-petrol/20 hover:bg-petrol/10 dark:hover:bg-petrol/30 border border-petrol/20 text-xs font-semibold text-petrol dark:text-gold transition-colors"
             >
               {actionLabel}
             </button>
           ) : (
             <div className={`px-3 py-1 rounded-full border text-xs font-bold ${
               actionLabel.toLowerCase() === 'haute' 
-                ? 'bg-petrol/5 text-petrol border-petrol/20' 
-                : 'bg-gold/5 text-gold border-gold/20'
+                ? 'bg-petrol/5 dark:bg-petrol/20 text-petrol dark:text-gold border-petrol/20' 
+                : 'bg-gold/5 dark:bg-gold/10 text-gold border-gold/20'
             }`}>
               {actionLabel}
             </div>

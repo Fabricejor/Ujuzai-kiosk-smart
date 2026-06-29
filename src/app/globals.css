@@ -162,3 +162,11 @@
 ::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(to bottom, color-mix(in srgb, var(--petrol) 80%, black), color-mix(in srgb, var(--gold) 80%, black));
 }
+
+.gradient-border-mask {
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}

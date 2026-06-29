@@ -9,7 +9,7 @@ import { LanguageSelector } from './LanguageSelector';
 import { ChatMessage, MessageProps } from './ChatMessage';
 import { SummaryBlock } from './SummaryBlock';
 import { SuggestionBlock } from './SuggestionBlock';
-import { ArrowRight, Mic, Sparkles, User, Phone, MapPin, GraduationCap, Briefcase, Award, FileText, Zap } from 'lucide-react';
+import { ArrowRight, Mic, Sparkles, User, Phone, MapPin, GraduationCap, Briefcase, Award, FileText, Zap, Sun, Moon } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import toast from 'react-hot-toast';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -27,7 +27,17 @@ export const QuestionnaireFlow = () => {
   const [inputText, setInputText] = useState("");
   const [messages, setMessages] = useState<MessageProps[]>([]);
   const [micLocked, setMicLocked] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(true);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const root = window.document.documentElement;
+    if (isDarkMode) {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+  }, [isDarkMode]);
 
   const {
     transcript,
@@ -192,12 +202,26 @@ export const QuestionnaireFlow = () => {
     <div className="flex flex-col w-full max-w-lg mx-auto h-full max-h-[100dvh] pt-6 pb-2 px-4 relative z-10 overflow-hidden">
 
       {/* Header Area (Fixed) */}
-      <div className="shrink-0 flex flex-col items-center mt-2">
-        <ProgressBar
-          currentStep={currentPhase}
-          totalSteps={totalPhases}
-          label={t('step', { current: currentPhase, total: totalPhases })}
-        />
+      <div className="shrink-0 flex flex-col items-center mt-2 w-full">
+        <div className="flex items-center w-full justify-between gap-4">
+          <div className="flex-1">
+            <ProgressBar
+              currentStep={currentPhase}
+              totalSteps={totalPhases}
+              label={t('step', { current: currentPhase, total: totalPhases })}
+            />
+          </div>
+          <button
+            onClick={() => setIsDarkMode(!isDarkMode)}
+            className="w-10 h-10 shrink-0 rounded-full bg-white/20 dark:bg-black/20 backdrop-blur-md border border-gray-200 dark:border-white/10 shadow-sm flex items-center justify-center hover:scale-105 transition-all duration-300"
+          >
+            {isDarkMode ? (
+              <Sun className="w-5 h-5 text-gold" />
+            ) : (
+              <Moon className="w-5 h-5 text-petrol" />
+            )}
+          </button>
+        </div>
         <LanguageSelector currentLanguage={language} onLanguageChange={setLanguage} />
         {currentPhase === 1 && (
           <span className="text-xs text-petrol/60 font-semibold mt-1">
