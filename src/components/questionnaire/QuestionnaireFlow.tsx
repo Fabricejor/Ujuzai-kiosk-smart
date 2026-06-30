@@ -8,22 +8,26 @@ import { ProgressBar } from './ProgressBar';
 import { LanguageSelector } from './LanguageSelector';
 import { ChatMessage, MessageProps } from './ChatMessage';
 import { SummaryBlock } from './SummaryBlock';
-import { SuggestionBlock } from './SuggestionBlock';
-import { ArrowRight, Mic, Sparkles, User, Phone, MapPin, GraduationCap, Briefcase, Award, FileText, Zap, Sun, Moon } from 'lucide-react';
+import { SuggestionPhase } from './SuggestionPhase';
+import { TemplatePhase } from './TemplatePhase';
+import { ScorePhase } from './ScorePhase';
+import { VerificationPhase } from './VerificationPhase';
+import { FinalPhase } from './FinalPhase';
+import { ArrowLeft, ArrowRight, Mic, User, Phone, MapPin, GraduationCap, Briefcase, Sun, Moon, CheckCircle } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import toast from 'react-hot-toast';
-import { motion, AnimatePresence } from 'framer-motion';
-import Image from 'next/image';
+import { motion } from 'framer-motion';
 
 export const QuestionnaireFlow = () => {
   const { t, language, setLanguage } = useTranslation();
   const { speak, stop: stopTTS } = useTTS(language);
 
   const totalSteps = 5;
-  const totalPhases = 3;
+  const totalPhases = 7;
   const [currentPhase, setCurrentPhase] = useState(1);
   const [currentStep, setCurrentStep] = useState(1);
   const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [selectedTemplate, setSelectedTemplate] = useState<string>('professionnel');
   const [inputText, setInputText] = useState("");
   const [messages, setMessages] = useState<MessageProps[]>([]);
   const [micLocked, setMicLocked] = useState(false);
@@ -138,8 +142,7 @@ export const QuestionnaireFlow = () => {
       });
       speak(nextQuestion);
     } else if (currentStep === totalSteps) {
-      // Transition to Phase 2
-      setCurrentPhase(2);
+      setCurrentStep(nextStep => nextStep + 1);
       toast.success("Questions terminées !");
     }
 
@@ -156,16 +159,34 @@ export const QuestionnaireFlow = () => {
   };
 
   const handlePhase3Submit = () => {
-    triggerConfetti();
-    toast.success("Redirection vers les modèles...");
+    setCurrentPhase(4);
+    toast.success("Choisissez votre modèle de CV !");
   };
 
-  const suggestions = [
-    { icon: Award, title: "Titre plus impactant", desc: "Ajoutez des mots clés pertinents", type: 'note' as const, label: "Haute" },
-    { icon: FileText, title: "Résumé professionnel", desc: "Rendez-le plus percutant", type: 'button' as const, label: "Corriger" },
-    { icon: Briefcase, title: "Expérience", desc: "Détaillez vos missions", type: 'button' as const, label: "Corriger" },
-    { icon: Zap, title: "Compétences", desc: "Ajoutez des compétences clés", type: 'note' as const, label: "Haute" },
-  ];
+  const handlePhase4Submit = () => {
+    setCurrentPhase(5);
+    toast.success(`Modèle "${selectedTemplate}" appliqué !`);
+  };
+
+  const handlePhase5Submit = () => {
+    setCurrentPhase(6);
+  };
+
+  const handlePhase6Submit = () => {
+    setCurrentPhase(7);
+    triggerConfetti();
+    toast.success("Votre CV est prêt !");
+  };
+
+  const handleRestart = () => {
+    setAnswers({});
+    setMessages([]);
+    setCurrentStep(1);
+    setCurrentPhase(1);
+    toast.success("Nouvelle session commencée");
+  };
+
+
 
   // Helper for SummaryBlock icons and labels
   const getSummaryConfig = (step: number) => {
@@ -198,12 +219,31 @@ export const QuestionnaireFlow = () => {
     }
   };
 
+  const handleGoBack = () => {
+    if (currentPhase > 1) {
+      setCurrentPhase(prev => prev - 1);
+    }
+  };
+
   return (
     <div className="flex flex-col w-full max-w-lg mx-auto h-full max-h-[100dvh] pt-6 pb-2 px-4 relative z-10 overflow-hidden">
 
       {/* Header Area (Fixed) */}
       <div className="shrink-0 flex flex-col items-center mt-2 w-full">
-        <div className="flex items-center w-full justify-between gap-4">
+        <div className="flex items-center w-full justify-between gap-3">
+          {/* Back Button */}
+          <button
+            onClick={handleGoBack}
+            disabled={currentPhase <= 1}
+            className={`w-11 h-11 shrink-0 rounded-2xl bg-white/80 dark:bg-white/8 backdrop-blur-xl shadow-[0_2px_10px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_10px_rgba(0,0,0,0.25)] border border-gray-100/80 dark:border-white/10 flex items-center justify-center transition-all duration-300 ${
+              currentPhase <= 1
+                ? 'opacity-0 pointer-events-none'
+                : 'hover:scale-105 active:scale-95'
+            }`}
+          >
+            <ArrowLeft className="w-5 h-5 text-gray-700 dark:text-gray-300" />
+          </button>
+
           <div className="flex-1">
             <ProgressBar
               currentStep={currentPhase}
@@ -252,8 +292,8 @@ export const QuestionnaireFlow = () => {
             className="flex flex-col w-full px-2 pb-10"
           >
             <div className="mb-6 mt-2 text-center">
-              <h2 className="text-2xl font-bold text-petrol mb-1">Résumé de vos informations</h2>
-              <p className="text-sm text-petrol/60 font-medium">Vérifiez que tout est correct</p>
+              <h2 className="text-2xl font-bold text-petrol dark:text-gray-100 mb-1">{t('Résumé de vos informations')}</h2>
+              <p className="text-sm text-gray-400 dark:text-gray-500 font-medium">{t('Vérifiez que tout est correct')}</p>
             </div>
             
             <div className="flex flex-col gap-0 w-full">
@@ -274,105 +314,117 @@ export const QuestionnaireFlow = () => {
         )}
 
         {currentPhase === 3 && (
-          <motion.div 
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="flex flex-col w-full px-2 pb-10"
-          >
-            <div className="mb-6 mt-2 flex items-center gap-4 text-left">
-              <div className="relative w-28 h-28 shrink-0">
-                <Image 
-                  src="/images/suggestions IA.png" 
-                  alt="Robot IA" 
-                  fill
-                  className="object-contain"
-                />
-              </div>
-              <div className="flex flex-col">
-                <h2 className="text-2xl font-bold text-petrol mb-1">Suggestions IA ✨</h2>
-                <p className="text-sm text-petrol/60 font-medium leading-relaxed">
-                  Nous avons des suggestions pour améliorer votre CV
-                </p>
-              </div>
-            </div>
+          <SuggestionPhase onSubmit={handlePhase3Submit} />
+        )}
 
-            <div className="flex flex-col gap-0 w-full">
-              {suggestions.map((sug, i) => (
-                <SuggestionBlock
-                  key={i}
-                  icon={sug.icon}
-                  title={sug.title}
-                  description={sug.desc}
-                  actionType={sug.type}
-                  actionLabel={sug.label}
-                  onActionClick={() => toast('Correction appliquée !', { icon: '✨' })}
-                />
-              ))}
-            </div>
-          </motion.div>
+        {currentPhase === 4 && (
+          <TemplatePhase
+            onSelect={(id: string) => setSelectedTemplate(id)}
+            selectedTemplate={selectedTemplate}
+          />
+        )}
+
+        {currentPhase === 5 && (
+          <ScorePhase />
+        )}
+
+        {currentPhase === 6 && (
+          <VerificationPhase 
+            answers={answers} 
+            onSaveAnswer={handleSummarySave} 
+          />
+        )}
+
+        {currentPhase === 7 && (
+          <FinalPhase 
+            userName={answers[1]} 
+            onRestart={handleRestart} 
+          />
         )}
       </div>
 
       {/* Bottom Area (Fixed) */}
-      <div className="shrink-0 w-full pt-2 flex flex-col items-center">
+      {currentPhase < 7 && (
+        <div className="shrink-0 w-full pt-2 flex flex-col items-center">
         {currentPhase === 1 && (
           <>
-            <div className="flex items-center gap-2 mb-2 text-sm text-gray-500 font-medium">
-              <Sparkles className="w-4 h-4 text-gold" />
-              <span>Cliquez sur une question pour la <span className="text-gold">réécouter</span> à voix haute.</span>
+            <div className="flex items-center justify-center gap-1.5 mb-3 text-[13px] text-gray-400 dark:text-gray-500 font-medium text-center">
+              <span>✨ Posez vos questions,</span>
+            </div>
+            <div className="flex items-center justify-center gap-1 mb-3 text-[13px] text-gray-400 dark:text-gray-500 font-medium text-center -mt-2">
+              <span>je suis là pour vous <span className="text-gold font-semibold">aider</span>.</span>
             </div>
 
-            <div className="w-full relative bg-white dark:bg-zinc-900 rounded-full shadow-lg border border-gray-100 dark:border-zinc-800 flex items-center p-2 pl-6">
-              <input
-                type="text"
-                value={inputText}
-                onChange={(e) => setInputText(e.target.value)}
-                placeholder="Écrivez ou parlez votre réponse..."
-                disabled={micLocked}
-                className="flex-1 bg-transparent border-none focus:outline-none text-gray-700 dark:text-gray-200 text-base placeholder:text-gray-400 disabled:opacity-50"
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') handleSend();
-                }}
-              />
+            {currentStep <= totalSteps ? (
+              <div className="w-full relative bg-white/80 dark:bg-white/8 backdrop-blur-xl rounded-full shadow-[0_4px_24px_rgba(0,0,0,0.08)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)] border border-gray-100/60 dark:border-white/10 flex items-center p-1.5 pl-6">
+                <input
+                  type="text"
+                  value={inputText}
+                  onChange={(e) => setInputText(e.target.value)}
+                  placeholder={t('Écrivez ou parlez votre réponse...')}
+                  disabled={micLocked}
+                  className="flex-1 bg-transparent border-none focus:outline-none text-gray-700 dark:text-gray-200 text-[15px] placeholder:text-gray-400 dark:placeholder:text-gray-500 disabled:opacity-50"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') handleSend();
+                  }}
+                />
 
-              <div className="flex items-center gap-2">
-                {/* Mic Button */}
-                <div className="relative flex items-center justify-center">
-                  {micLocked && (
-                    <>
-                      <motion.div
-                        className="absolute inset-[-12px] rounded-full bg-gold/20 pointer-events-none"
-                        animate={{ scale: [1, 1.4, 1], opacity: [0.6, 0, 0.6] }}
-                        transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-                      />
-                      <motion.div
-                        className="absolute inset-[-6px] rounded-full bg-gold/40 pointer-events-none"
-                        animate={{ scale: [1, 1.2, 1], opacity: [0.8, 0.2, 0.8] }}
-                        transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut", delay: 0.2 }}
-                      />
-                    </>
-                  )}
+                <div className="flex items-center gap-1.5">
+                  {/* Mic Button */}
+                  <div className="relative flex items-center justify-center">
+                    {micLocked && (
+                      <>
+                        <motion.div
+                          className="absolute inset-[-10px] rounded-full bg-gold/15 pointer-events-none"
+                          animate={{ scale: [1, 1.4, 1], opacity: [0.6, 0, 0.6] }}
+                          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                        />
+                        <motion.div
+                          className="absolute inset-[-5px] rounded-full bg-gold/30 pointer-events-none"
+                          animate={{ scale: [1, 1.2, 1], opacity: [0.8, 0.2, 0.8] }}
+                          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut", delay: 0.2 }}
+                        />
+                      </>
+                    )}
+                    <button
+                      onClick={toggleListening}
+                      className={`relative z-10 p-2.5 rounded-full transition-all duration-300 ${micLocked
+                        ? 'bg-petrol text-white shadow-inner shadow-black/20 scale-95'
+                        : 'bg-gray-50 dark:bg-white/10 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/15'
+                        }`}
+                    >
+                      <Mic className={`w-5 h-5 ${micLocked ? 'animate-pulse' : ''}`} />
+                    </button>
+                  </div>
+
+                  {/* Send Button */}
                   <button
-                    onClick={toggleListening}
-                    className={`relative z-10 p-3 rounded-full transition-all duration-300 ${micLocked
-                      ? 'bg-petrol text-white shadow-inner shadow-black/30 scale-95'
-                      : 'bg-green-50 text-petrol hover:bg-green-100 shadow-sm'
-                      }`}
+                    onClick={handleSend}
+                    disabled={!inputText.trim() || micLocked}
+                    className="p-3 rounded-full bg-gradient-to-br from-gold to-yellow-400 text-white shadow-md hover:scale-105 disabled:opacity-30 disabled:hover:scale-100 transition-all duration-300"
                   >
-                    <Mic className={`w-5 h-5 ${micLocked ? 'animate-pulse' : ''}`} />
+                    <ArrowRight className="w-5 h-5" />
                   </button>
                 </div>
-
-                {/* Send Button */}
-                <button
-                  onClick={handleSend}
-                  disabled={!inputText.trim() || micLocked}
-                  className="p-3 mr-1 rounded-full bg-gradient-to-tr from-gold to-yellow-400 text-white shadow-md hover:scale-105 disabled:opacity-40 disabled:hover:scale-100 transition-all duration-300"
-                >
-                  <ArrowRight className="w-5 h-5" />
-                </button>
               </div>
-            </div>
+            ) : (
+              <motion.div 
+                initial={{ opacity: 0, scale: 0.95 }} 
+                animate={{ opacity: 1, scale: 1 }} 
+                className="w-full"
+              >
+                <button 
+                  onClick={() => setCurrentPhase(2)}
+                  className="w-full flex items-center justify-between bg-petrol hover:bg-petrol/90 dark:bg-white/10 dark:hover:bg-white/15 dark:backdrop-blur-xl text-white rounded-full p-1.5 pl-7 shadow-lg dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)] border border-transparent dark:border-white/10 transition-all duration-300 hover:scale-[1.02]"
+                >
+                  <span className="font-bold text-[17px]">{t('Continuer')}</span>
+                  <div className="w-12 h-12 bg-gradient-to-br from-gold to-yellow-400 rounded-full flex items-center justify-center shadow-md">
+                    <ArrowRight className="w-6 h-6 text-white" />
+                  </div>
+                </button>
+              </motion.div>
+            )}
+            
           </>
         )}
         {currentPhase === 2 && (
@@ -383,10 +435,10 @@ export const QuestionnaireFlow = () => {
           >
             <button 
               onClick={handleFinalSubmit}
-              className="w-full flex items-center justify-between bg-petrol hover:bg-petrol/90 text-white rounded-full p-2 pl-8 shadow-lg transition-all duration-300 hover:scale-[1.02]"
+              className="w-full flex items-center justify-between bg-petrol hover:bg-petrol/90 dark:bg-white/10 dark:hover:bg-white/15 dark:backdrop-blur-xl text-white rounded-full p-1.5 pl-7 shadow-lg dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)] border border-transparent dark:border-white/10 transition-all duration-300 hover:scale-[1.02]"
             >
-              <span className="font-bold text-lg">Suggestions IA</span>
-              <div className="w-12 h-12 bg-gradient-to-tr from-gold to-yellow-400 rounded-full flex items-center justify-center shadow-inner">
+              <span className="font-bold text-[17px]">{t('Suggestions IA')}</span>
+              <div className="w-12 h-12 bg-gradient-to-br from-gold to-yellow-400 rounded-full flex items-center justify-center shadow-md">
                 <ArrowRight className="w-6 h-6 text-white" />
               </div>
             </button>
@@ -401,16 +453,71 @@ export const QuestionnaireFlow = () => {
           >
             <button 
               onClick={handlePhase3Submit}
-              className="w-full flex items-center justify-between bg-petrol hover:bg-petrol/90 text-white rounded-full p-2 pl-8 shadow-lg transition-all duration-300 hover:scale-[1.02]"
+              className="w-full flex items-center justify-between bg-petrol hover:bg-petrol/90 dark:bg-white/10 dark:hover:bg-white/15 dark:backdrop-blur-xl text-white rounded-full p-1.5 pl-7 shadow-lg dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)] border border-transparent dark:border-white/10 transition-all duration-300 hover:scale-[1.02]"
             >
-              <span className="font-bold text-lg">Choisir le modèles de cv</span>
-              <div className="w-12 h-12 bg-gradient-to-tr from-gold to-yellow-400 rounded-full flex items-center justify-center shadow-inner">
+              <span className="font-bold text-[17px]">{t('Choisir le modèle de CV')}</span>
+              <div className="w-12 h-12 bg-gradient-to-br from-gold to-yellow-400 rounded-full flex items-center justify-center shadow-md">
                 <ArrowRight className="w-6 h-6 text-white" />
               </div>
             </button>
           </motion.div>
         )}
+
+        {currentPhase === 4 && (
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }} 
+            animate={{ opacity: 1, y: 0 }} 
+            className="w-full"
+          >
+            <button 
+              onClick={handlePhase4Submit}
+              className="w-full flex items-center justify-between bg-petrol hover:bg-petrol/90 dark:bg-white/10 dark:hover:bg-white/15 dark:backdrop-blur-xl text-white rounded-full p-1.5 pl-7 shadow-lg dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)] border border-transparent dark:border-white/10 transition-all duration-300 hover:scale-[1.02]"
+            >
+              <span className="font-bold text-[17px]">{t('Continuer')}</span>
+              <div className="w-12 h-12 bg-gradient-to-br from-gold to-yellow-400 rounded-full flex items-center justify-center shadow-md">
+                <ArrowRight className="w-6 h-6 text-white" />
+              </div>
+            </button>
+          </motion.div>
+        )}
+
+        {currentPhase === 5 && (
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }} 
+            animate={{ opacity: 1, y: 0 }} 
+            className="w-full"
+          >
+            <button 
+              onClick={handlePhase5Submit}
+              className="w-full flex items-center justify-between bg-petrol hover:bg-petrol/90 dark:bg-white/10 dark:hover:bg-white/15 dark:backdrop-blur-xl text-white rounded-full p-1.5 pl-7 shadow-lg dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)] border border-transparent dark:border-white/10 transition-all duration-300 hover:scale-[1.02]"
+            >
+              <span className="font-bold text-[17px]">{t('Vérification Finale')}</span>
+              <div className="w-12 h-12 bg-gradient-to-br from-gold to-yellow-400 rounded-full flex items-center justify-center shadow-md">
+                <ArrowRight className="w-6 h-6 text-white" />
+              </div>
+            </button>
+          </motion.div>
+        )}
+
+        {currentPhase === 6 && (
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }} 
+            animate={{ opacity: 1, y: 0 }} 
+            className="w-full"
+          >
+            <button 
+              onClick={handlePhase6Submit}
+              className="w-full flex items-center justify-between bg-petrol hover:bg-petrol/90 dark:bg-white/10 dark:hover:bg-white/15 dark:backdrop-blur-xl text-white rounded-full p-1.5 pl-7 shadow-lg dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)] border border-transparent dark:border-white/10 transition-all duration-300 hover:scale-[1.02]"
+            >
+              <span className="font-bold text-[17px]">{t('Générer mon CV')}</span>
+              <div className="w-12 h-12 bg-gradient-to-br from-gold to-yellow-400 rounded-full flex items-center justify-center shadow-md">
+                <CheckCircle className="w-6 h-6 text-white" />
+              </div>
+            </button>
+          </motion.div>
+        )}
       </div>
+      )}
 
     </div>
   );

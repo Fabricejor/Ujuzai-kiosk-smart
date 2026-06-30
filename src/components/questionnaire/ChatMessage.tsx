@@ -20,46 +20,54 @@ export const ChatMessage: React.FC<MessageProps> = ({ type, text, timestamp, onP
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className={`flex w-full mb-4 ${isAI ? 'justify-end pr-2' : 'justify-start items-start pl-2'}`}
+      transition={{ duration: 0.35, ease: 'easeOut' }}
+      className={`flex w-full mb-5 ${isAI ? 'justify-end pr-1' : 'justify-start items-end pl-1'}`}
     >
       {/* User Avatar (Left) */}
       {!isAI && (
-        <div className="w-9 h-9 rounded-full bg-white dark:bg-petrol/20 shadow-sm flex items-center justify-center mr-2 mt-0.5 shrink-0 border border-gray-100 dark:border-petrol/30 z-20">
-          <User className="w-4 h-4 text-petrol dark:text-gold" />
+        <div className="w-10 h-10 rounded-full bg-white dark:bg-white/10 shadow-sm flex items-center justify-center mr-3 mb-1 shrink-0 border border-gray-100 dark:border-white/15">
+          <User className="w-4.5 h-4.5 text-petrol dark:text-gold" />
         </div>
       )}
 
-      {/* Bubble Container */}
-      <div className={`relative max-w-[85%] ${isAI ? 'cursor-pointer' : ''}`}>
-
+      {/* Bubble */}
+      <div className={`relative max-w-[78%] ${isAI ? 'cursor-pointer' : ''}`}>
         {/* Sparkle Icon (AI only, top right overlap) */}
         {isAI && (
-          <div className="absolute -top-2 -right-2 w-6 h-6 bg-transparent backdrop-blur-md rounded-full flex items-center justify-center shadow-md border border-gray-50 z-20">
-            <Sparkles className="w-3 h-3 text-gold" />
+          <div className="absolute -top-2.5 -right-2.5 w-7 h-7 bg-white/80 dark:bg-zinc-800/80 backdrop-blur-sm rounded-full flex items-center justify-center shadow-sm border border-gray-100/60 dark:border-white/10 z-20">
+            <Sparkles className="w-3.5 h-3.5 text-gold" />
           </div>
         )}
 
-        {/* Bubble Container */}
-        <div className="relative w-full shadow-sm">
-          <GlassButton
-            onClick={isAI ? onPlayAudio : undefined}
-            className="h-auto p-0 w-full backdrop-blur-md bg-transparent rounded-[28px] border-[1.5px] border-petrol dark:border-gold"
-            glassColor="transparent"
-            contentClassName="flex-col items-start px-5 py-2 w-full h-full justify-center"
-          >
-            <p className={`font-semibold text-[14px] leading-snug text-left w-full ${isAI ? 'text-petrol dark:text-white' : 'text-petrol dark:text-gold'}`}>
-              {text}
-            </p>
+        {/* Liquid Glass Bubble */}
+        <GlassButton
+          as="div"
+          size="none"
+          onClick={isAI ? onPlayAudio : undefined}
+          glassColor={isAI ? "oklch(from var(--background) l c h / 60%)" : "oklch(0.97 0.02 90 / 70%)"}
+          className={`
+            rounded-[22px] h-auto text-left
+            ${isAI
+              ? 'rounded-tr-md border border-gray-100/40 dark:border-white/10'
+              : 'rounded-tl-md border border-gold/15 dark:border-gold/15'
+            }
+          `}
+          contentClassName="flex-col items-start px-5 py-3.5 w-full"
+        >
+          <p className={`font-semibold text-[15px] leading-relaxed ${isAI ? 'text-petrol dark:text-gray-100' : 'text-gray-800 dark:text-gray-100'}`}>
+            {text}
+          </p>
 
-            {/* Timestamp & Checks (AI Only) */}
+          {/* Timestamp & Checks */}
+          <div className={`flex items-center gap-1 mt-1.5 text-[11px] font-medium ${isAI ? 'justify-end w-full' : 'justify-start'}`}>
+            <span className={isAI ? 'text-gray-400 dark:text-gray-500' : 'text-petrol/50 dark:text-gold/50'}>
+              {timestamp}
+            </span>
             {isAI && (
-              <div className="flex items-center gap-1 text-[10px] font-medium w-full justify-end text-gray-500 dark:text-gray-400">
-                <span>{timestamp}</span>
-                <CheckCheck className="w-3.5 h-3.5 text-[#0E5A6F]/60 dark:text-gold" />
-              </div>
+              <CheckCheck className="w-3.5 h-3.5 text-petrol/50 dark:text-gold/60" />
             )}
-          </GlassButton>
-        </div>
+          </div>
+        </GlassButton>
       </div>
     </motion.div>
   );

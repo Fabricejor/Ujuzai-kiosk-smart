@@ -16,16 +16,16 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({ currentLangu
   ];
 
   return (
-    <div className="flex gap-3 items-center justify-center mt-2 mb-2">
+    <div className="flex gap-2 items-center justify-center mt-2 mb-2">
       {languages.map((lang) => (
         <button
           key={lang.code}
           onClick={() => onLanguageChange(lang.code)}
-          className={`px-4 py-1.5 rounded-xl text-sm font-bold transition-all duration-300 shadow-sm
+          className={`px-5 py-1.5 rounded-full text-sm font-bold transition-all duration-300
             ${
               currentLanguage === lang.code
-                ? 'bg-petrol text-white scale-105 shadow-md shadow-petrol/20 border border-petrol'
-                : 'bg-white/40 dark:bg-black/40 text-gray-700 dark:text-gray-300 hover:bg-white/60 dark:hover:bg-black/60 backdrop-blur-md border border-white/20 dark:border-white/10'
+                ? 'bg-petrol dark:bg-gold text-white dark:text-black shadow-md scale-105'
+                : 'bg-white/60 dark:bg-white/8 text-gray-600 dark:text-gray-400 hover:bg-white/80 dark:hover:bg-white/12 backdrop-blur-sm border border-gray-200/60 dark:border-white/10'
             }
           `}
         >
