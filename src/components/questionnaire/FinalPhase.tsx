@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { Check, Download, Printer, Plus, FileText } from 'lucide-react';
 import Image from 'next/image';
 import { useTranslation } from '@/hooks/useTranslation';
+import { GlassButton } from '@/components/ui/apple-tahoe-liquid-glass-button';
 
 interface FinalPhaseProps {
   userName?: string;
@@ -97,19 +98,26 @@ export const FinalPhase: React.FC<FinalPhaseProps> = ({ userName, onRestart }) =
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6 }}
-          className="w-full bg-white dark:bg-white/5 border border-gray-100 dark:border-white/10 rounded-[20px] p-4 flex items-center gap-4 mb-6 shadow-sm"
+          className="w-full mb-6"
         >
-          <div className="w-12 h-12 bg-gray-50 dark:bg-white/5 rounded-xl flex items-center justify-center shrink-0 border border-gray-100 dark:border-white/5">
-            <FileText className="w-6 h-6 text-petrol/60 dark:text-gray-400" />
-          </div>
-          <div className="flex flex-col flex-1 min-w-0">
-            <span className="text-[15px] font-bold text-petrol dark:text-gray-100 truncate">
-              {fileName}
-            </span>
-            <span className="text-xs font-medium text-gray-400 dark:text-gray-500 mt-0.5">
-              PDF · 245 KB
-            </span>
-          </div>
+          <GlassButton
+            as="div"
+            size="none"
+            className="w-full rounded-[20px] border border-white/40 dark:border-white/[0.12] shadow-sm"
+            contentClassName="flex items-center gap-4 p-4"
+          >
+            <div className="w-12 h-12 bg-petrol/5 dark:bg-white/8 rounded-xl flex items-center justify-center shrink-0 border border-white/20 dark:border-white/10">
+              <FileText className="w-6 h-6 text-petrol/60 dark:text-gray-300" />
+            </div>
+            <div className="flex flex-col flex-1 min-w-0 text-left">
+              <span className="text-[15px] font-bold text-petrol dark:text-gray-100 truncate">
+                {fileName}
+              </span>
+              <span className="text-xs font-medium text-gray-400 dark:text-gray-500 mt-0.5">
+                PDF · 245 KB
+              </span>
+            </div>
+          </GlassButton>
         </motion.div>
 
         {/* Actions */}

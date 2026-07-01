@@ -15,10 +15,16 @@ interface VerificationSectionProps {
 
 const VerificationSection: React.FC<VerificationSectionProps> = ({ title, isOpen, onToggle, children }) => {
   return (
-    <div className="w-[95%] mx-auto mb-2 bg-white dark:bg-white/5 border border-gray-100/80 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm shrink-0">
+    <div className="w-[95%] mx-auto mb-2 relative isolate overflow-hidden bg-white/60 dark:bg-white/[0.07] border border-white/40 dark:border-white/[0.12] backdrop-blur-xl rounded-2xl shadow-sm shrink-0">
+      {/* Liquid glass inner highlight — top edge reflex */}
+      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/50 dark:via-white/10 to-transparent pointer-events-none rounded-[inherit]" />
+
+      {/* Inner glass sheen — subtle gradient overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b from-white/20 dark:from-white/[0.03] to-transparent pointer-events-none rounded-[inherit] -z-10" />
+
       <button
         onClick={onToggle}
-        className="w-full flex items-center justify-between px-4 py-3.5 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
+        className="w-full flex items-center justify-between px-4 py-3.5 hover:bg-white/30 dark:hover:bg-white/5 transition-colors"
       >
         <div className="flex items-center gap-3">
           <div className="w-6 h-6 rounded-full bg-petrol dark:bg-petrol flex items-center justify-center shrink-0 shadow-sm">

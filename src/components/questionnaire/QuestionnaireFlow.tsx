@@ -13,7 +13,7 @@ import { TemplatePhase } from './TemplatePhase';
 import { ScorePhase } from './ScorePhase';
 import { VerificationPhase } from './VerificationPhase';
 import { FinalPhase } from './FinalPhase';
-import { ArrowLeft, ArrowRight, Mic, User, Phone, MapPin, GraduationCap, Briefcase, Sun, Moon, CheckCircle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Mic, User, Phone, MapPin, GraduationCap, Briefcase, Sun, Moon, CheckCircle, Volume2 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import toast from 'react-hot-toast';
 import { motion } from 'framer-motion';
@@ -348,65 +348,75 @@ export const QuestionnaireFlow = () => {
         <div className="shrink-0 w-full pt-2 flex flex-col items-center">
         {currentPhase === 1 && (
           <>
-            <div className="flex items-center justify-center gap-1.5 mb-3 text-[13px] text-gray-400 dark:text-gray-500 font-medium text-center">
-              <span>✨ Posez vos questions,</span>
-            </div>
-            <div className="flex items-center justify-center gap-1 mb-3 text-[13px] text-gray-400 dark:text-gray-500 font-medium text-center -mt-2">
-              <span>je suis là pour vous <span className="text-gold font-semibold">aider</span>.</span>
-            </div>
-
             {currentStep <= totalSteps ? (
-              <div className="w-full relative bg-white/80 dark:bg-white/8 backdrop-blur-xl rounded-full shadow-[0_4px_24px_rgba(0,0,0,0.08)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)] border border-gray-100/60 dark:border-white/10 flex items-center p-1.5 pl-6">
-                <input
-                  type="text"
-                  value={inputText}
-                  onChange={(e) => setInputText(e.target.value)}
-                  placeholder={t('Écrivez ou parlez votre réponse...')}
-                  disabled={micLocked}
-                  className="flex-1 bg-transparent border-none focus:outline-none text-gray-700 dark:text-gray-200 text-[15px] placeholder:text-gray-400 dark:placeholder:text-gray-500 disabled:opacity-50"
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') handleSend();
-                  }}
-                />
+              <>
+                {/* Hint text */}
+                <div className="flex items-center justify-center gap-1.5 mb-3 text-[12px] text-gray-400/70 dark:text-gray-500/60 font-medium">
+                  <Volume2 className="w-3.5 h-3.5" />
+                  <span>{t('Appuyez sur le message pour le réécouter')}</span>
+                </div>
 
-                <div className="flex items-center gap-1.5">
-                  {/* Mic Button */}
-                  <div className="relative flex items-center justify-center">
-                    {micLocked && (
-                      <>
-                        <motion.div
-                          className="absolute inset-[-10px] rounded-full bg-gold/15 pointer-events-none"
-                          animate={{ scale: [1, 1.4, 1], opacity: [0.6, 0, 0.6] }}
-                          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-                        />
-                        <motion.div
-                          className="absolute inset-[-5px] rounded-full bg-gold/30 pointer-events-none"
-                          animate={{ scale: [1, 1.2, 1], opacity: [0.8, 0.2, 0.8] }}
-                          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut", delay: 0.2 }}
-                        />
-                      </>
-                    )}
-                    <button
-                      onClick={toggleListening}
-                      className={`relative z-10 p-2.5 rounded-full transition-all duration-300 ${micLocked
-                        ? 'bg-petrol text-white shadow-inner shadow-black/20 scale-95'
-                        : 'bg-gray-50 dark:bg-white/10 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/15'
-                        }`}
-                    >
-                      <Mic className={`w-5 h-5 ${micLocked ? 'animate-pulse' : ''}`} />
-                    </button>
+                {/* Input Row: Glass input pill + separate send button */}
+                <div className="w-full flex items-center gap-2.5">
+                  {/* Glass Input Pill (input + mic together) */}
+                  <div className="flex-1 relative isolate overflow-hidden rounded-full border border-white/30 dark:border-white/[0.10] shadow-[0_2px_16px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.25)]">
+                    {/* Glass background layer */}
+                    <div className="absolute inset-0 -z-10 bg-white/70 dark:bg-white/[0.06] backdrop-blur-2xl" />
+                    {/* Top highlight */}
+                    <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/50 dark:via-white/10 to-transparent pointer-events-none" />
+
+                    <div className="flex items-center p-1.5 pl-5">
+                      <input
+                        type="text"
+                        value={inputText}
+                        onChange={(e) => setInputText(e.target.value)}
+                        placeholder={t('Écrivez ou parlez votre réponse...')}
+                        disabled={micLocked}
+                        className="flex-1 bg-transparent border-none focus:outline-none text-gray-700 dark:text-gray-200 text-[14.5px] font-medium placeholder:text-gray-400/60 dark:placeholder:text-gray-500/50 disabled:opacity-50"
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') handleSend();
+                        }}
+                      />
+
+                      {/* Mic Button (inside the input pill) */}
+                      <div className="relative flex items-center justify-center shrink-0">
+                        {micLocked && (
+                          <>
+                            <motion.div
+                              className="absolute inset-[-8px] rounded-full bg-gold/15 pointer-events-none"
+                              animate={{ scale: [1, 1.3, 1], opacity: [0.6, 0, 0.6] }}
+                              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                            />
+                            <motion.div
+                              className="absolute inset-[-4px] rounded-full bg-gold/25 pointer-events-none"
+                              animate={{ scale: [1, 1.15, 1], opacity: [0.8, 0.2, 0.8] }}
+                              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut", delay: 0.2 }}
+                            />
+                          </>
+                        )}
+                        <button
+                          onClick={toggleListening}
+                          className={`relative z-10 p-2.5 rounded-full transition-all duration-300 ${micLocked
+                            ? 'bg-petrol text-white shadow-inner shadow-black/20 scale-95'
+                            : 'bg-gray-100/60 dark:bg-white/[0.08] text-gray-400 dark:text-gray-500 hover:bg-gray-200/60 dark:hover:bg-white/[0.12]'
+                            }`}
+                        >
+                          <Mic className={`w-4.5 h-4.5 ${micLocked ? 'animate-pulse' : ''}`} />
+                        </button>
+                      </div>
+                    </div>
                   </div>
 
-                  {/* Send Button */}
+                  {/* Send Button (separate, outside the input) */}
                   <button
                     onClick={handleSend}
                     disabled={!inputText.trim() || micLocked}
-                    className="p-3 rounded-full bg-gradient-to-br from-gold to-yellow-400 text-white shadow-md hover:scale-105 disabled:opacity-30 disabled:hover:scale-100 transition-all duration-300"
+                    className="w-12 h-12 shrink-0 rounded-full bg-gradient-to-br from-gold to-yellow-400 text-white shadow-[0_4px_16px_rgba(212,175,55,0.35)] hover:shadow-[0_6px_24px_rgba(212,175,55,0.5)] hover:scale-105 disabled:opacity-25 disabled:hover:scale-100 disabled:shadow-none transition-all duration-300 flex items-center justify-center"
                   >
                     <ArrowRight className="w-5 h-5" />
                   </button>
                 </div>
-              </div>
+              </>
             ) : (
               <motion.div 
                 initial={{ opacity: 0, scale: 0.95 }} 
@@ -415,7 +425,7 @@ export const QuestionnaireFlow = () => {
               >
                 <button 
                   onClick={() => setCurrentPhase(2)}
-                  className="w-full flex items-center justify-between bg-petrol hover:bg-petrol/90 dark:bg-white/10 dark:hover:bg-white/15 dark:backdrop-blur-xl text-white rounded-full p-1.5 pl-7 shadow-lg dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)] border border-transparent dark:border-white/10 transition-all duration-300 hover:scale-[1.02]"
+                  className="w-full flex items-center justify-between bg-petrol hover:bg-petrol/90 dark:bg-white/[0.07] dark:hover:bg-white/[0.10] dark:backdrop-blur-xl text-white rounded-full p-1.5 pl-7 shadow-lg dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)] border border-transparent dark:border-white/10 transition-all duration-300 hover:scale-[1.02]"
                 >
                   <span className="font-bold text-[17px]">{t('Continuer')}</span>
                   <div className="w-12 h-12 bg-gradient-to-br from-gold to-yellow-400 rounded-full flex items-center justify-center shadow-md">

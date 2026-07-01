@@ -32,8 +32,7 @@ export const SummaryBlock: React.FC<SummaryBlockProps> = ({ icon: Icon, label, v
       <GlassButton
         as="div"
         size="none"
-        glassColor="oklch(from var(--background) l c h / 60%)"
-        className="rounded-[20px] h-auto w-full text-left border border-gray-100/40 dark:border-white/10"
+        className="rounded-[20px] h-auto w-full text-left border border-white/40 dark:border-white/[0.12]"
         contentClassName="flex items-center justify-between w-full px-5 py-4"
       >
         <div className="flex items-center gap-4 flex-1 overflow-hidden">

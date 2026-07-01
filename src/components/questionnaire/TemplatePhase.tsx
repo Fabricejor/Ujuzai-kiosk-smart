@@ -248,11 +248,10 @@ export const TemplatePhase: React.FC<TemplatePhaseProps> = ({
                 <GlassButton
                   as="div"
                   size="none"
-                  glassColor="oklch(from var(--background) l c h / 60%)"
                   className={`rounded-[18px] h-auto w-full text-left transition-all duration-300 cursor-pointer ${
                     isSelected
                       ? 'border-2 border-gold dark:border-gold/70 shadow-[0_0_20px_rgba(212,175,55,0.15)]'
-                      : 'border border-gray-100/40 dark:border-white/10 hover:border-gray-200 dark:hover:border-white/15'
+                      : 'border border-white/40 dark:border-white/[0.12] hover:border-white/60 dark:hover:border-white/20'
                   }`}
                   contentClassName="flex items-center w-full px-3 py-3 gap-3"
                   onClick={() => handleSelect(template.id)}

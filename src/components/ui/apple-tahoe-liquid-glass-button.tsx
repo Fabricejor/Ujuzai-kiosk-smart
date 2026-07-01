@@ -85,11 +85,11 @@ const GlassButton = React.forwardRef<HTMLElement, GlassButtonProps>(
           */
           .btn-liquid-lens {
             /* Translucent glassmorphism effect based on the current background */
-            background: ${glassColor === "transparent" || !glassColor ? "oklch(from var(--background) l c h / 50%)" : glassColor};
+            background: ${glassColor === "transparent" || !glassColor ? "var(--glass-bg)" : glassColor};
             
             /* Chrome/Edge mathematically refracts via the SVG. Safari falls back to blur. */
-            backdrop-filter: blur(12px) url(#liquid-glass-${filterId}) saturate(150%);
-            -webkit-backdrop-filter: blur(12px) saturate(150%);
+            backdrop-filter: blur(16px) url(#liquid-glass-${filterId}) saturate(150%);
+            -webkit-backdrop-filter: blur(16px) saturate(150%);
             
             /* The intricate, highly realistic Box Shadow stack from the CodePen */
             box-shadow: 
@@ -131,6 +131,12 @@ const GlassButton = React.forwardRef<HTMLElement, GlassButtonProps>(
         >
           {/* ISOLATED BACKGROUND LENS */}
           <span className="btn-liquid-lens absolute inset-0 -z-10 rounded-[inherit] pointer-events-none" />
+
+          {/* Liquid glass inner highlight — top edge reflex */}
+          <span className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/50 dark:via-white/10 to-transparent pointer-events-none rounded-[inherit] -z-10" />
+
+          {/* Inner glass sheen — subtle gradient overlay */}
+          <span className="absolute inset-0 bg-gradient-to-b from-white/15 dark:from-white/[0.03] to-transparent pointer-events-none rounded-[inherit] -z-10" />
 
           {/* TEXT CONTENT (Composited safely ABOVE the backdrop filter) */}
           <span className={cn("btn-liquid-text relative z-10 w-full flex items-center justify-center gap-[inherit] select-none", contentClassName)}>

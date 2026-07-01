@@ -43,8 +43,7 @@ export const SuggestionBlock: React.FC<SuggestionBlockProps> = ({
       <GlassButton
         as="div"
         size="none"
-        glassColor="oklch(from var(--background) l c h / 60%)"
-        className="rounded-[18px] h-auto w-full text-left border border-gray-100/40 dark:border-white/10"
+        className="rounded-[18px] h-auto w-full text-left border border-white/40 dark:border-white/[0.12]"
         contentClassName="flex items-center justify-between w-full px-4 py-3"
       >
         <div className="flex items-center gap-3 flex-1 overflow-hidden">

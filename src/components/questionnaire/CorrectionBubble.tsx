@@ -50,8 +50,7 @@ export const CorrectionBubble: React.FC<CorrectionBubbleProps> = ({
       <GlassButton
         as="div"
         size="none"
-        glassColor="oklch(from var(--background) l c h / 60%)"
-        className="rounded-[18px] h-auto w-full text-left border border-gray-100/40 dark:border-white/10"
+        className="rounded-[18px] h-auto w-full text-left border border-white/40 dark:border-white/[0.12]"
         contentClassName="flex flex-col w-full p-0"
       >
         {/* Header */}

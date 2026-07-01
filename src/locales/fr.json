@@ -1,5 +1,6 @@
 {
   "step": "Étape {{current}} sur {{total}}",
+  "Appuyez sur le message pour le réécouter": "Appuyez sur le message pour le réécouter",
   "touchToSpeak": "Touchez pour parler",
   "orType": "ou tapez votre réponse",
   "placeholder": "Écrire ici...",
