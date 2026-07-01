@@ -38,7 +38,7 @@ export const SuggestionBlock: React.FC<SuggestionBlockProps> = ({
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="w-[95%] mx-auto mb-2"
+      className="w-full"
     >
       <GlassButton
         as="div"

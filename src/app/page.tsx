@@ -58,7 +58,7 @@ export default function Home() {
           />
         </div>
 
-        <main className="relative w-full h-full flex flex-col items-center justify-center p-4">
+        <main className="relative w-full h-full flex flex-col items-center justify-center p-0">
           <QuestionnaireFlow />
         </main>
       </div>

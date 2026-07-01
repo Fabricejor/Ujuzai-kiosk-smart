@@ -45,7 +45,7 @@ export const CorrectionBubble: React.FC<CorrectionBubbleProps> = ({
       initial={{ opacity: 0, y: 16, scale: 0.97 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ delay: index * 0.08, duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className="w-[95%] mx-auto mb-2"
+      className="w-full"
     >
       <GlassButton
         as="div"
