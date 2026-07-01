@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, ArrowRight, Sparkles } from 'lucide-react';
+import { Check, ArrowRight, Sparkles, Palette } from 'lucide-react';
 import { GlassButton } from '@/components/ui/apple-tahoe-liquid-glass-button';
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -271,15 +271,27 @@ interface TemplatePhaseProps {
   onSelect: (templateId: string) => void;
   selectedTemplate?: string;
   onSubmit?: () => void;
+  selectedColor?: string;
+  onSelectColor?: (color: string) => void;
 }
 
 export const TemplatePhase: React.FC<TemplatePhaseProps> = ({
   onSelect,
   selectedTemplate,
   onSubmit,
+  selectedColor = '#0E5A6F',
+  onSelectColor,
 }) => {
   const { t } = useTranslation();
   const [selected, setSelected] = useState<string>(selectedTemplate || 'professionnel');
+
+  const colorPresets = [
+    { name: t('Pétrole'), hex: '#0E5A6F' },
+    { name: t('Doré'), hex: '#D4AF37' },
+    { name: t('Ardoise'), hex: '#1E293B' },
+    { name: t('Cobalt'), hex: '#3B82F6' },
+    { name: t('Émeraude'), hex: '#059669' },
+  ];
 
   const templates = [
     {
@@ -410,6 +422,32 @@ export const TemplatePhase: React.FC<TemplatePhaseProps> = ({
           })}
         </div>
 
+        {/* Color presets selection (Desktop) */}
+        <div className="shrink-0 mb-4 flex flex-col gap-2 text-left">
+          <span className="text-xs font-bold text-petrol dark:text-gray-250 flex items-center gap-1.5">
+            <Palette className="w-3.5 h-3.5 text-petrol" /> {t('Choisissez la couleur de thème du modèle :')}
+          </span>
+          <div className="flex items-center gap-3 mt-1">
+            {colorPresets.map((preset) => (
+              <button
+                key={preset.hex}
+                onClick={() => onSelectColor?.(preset.hex)}
+                className={`w-7 h-7 rounded-full transition-transform cursor-pointer border-2 hover:scale-115 flex items-center justify-center ${
+                  selectedColor === preset.hex
+                    ? 'border-petrol dark:border-white scale-105 shadow-sm'
+                    : 'border-transparent shadow-sm'
+                }`}
+                style={{ backgroundColor: preset.hex }}
+                title={preset.name}
+              >
+                {selectedColor === preset.hex && (
+                  <Check className="w-3.5 h-3.5 text-white" strokeWidth={3} />
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* Desktop Bottom Section: Pourquoi ce choix ? & Continuer */}
         <div className="flex items-center justify-between gap-6 shrink-0 mt-2">
           {/* Info block: Pourquoi ce choix ? */}
@@ -508,6 +546,31 @@ export const TemplatePhase: React.FC<TemplatePhaseProps> = ({
               </motion.div>
             );
           })}
+
+          {/* Mobile Color Presets */}
+          <div className="flex flex-col gap-2 mt-4 px-1 text-left shrink-0">
+            <span className="text-[12px] font-bold text-petrol dark:text-gray-250 flex items-center gap-1.5">
+              <Palette className="w-3.5 h-3.5 text-petrol" /> {t('Personnaliser la couleur :')}
+            </span>
+            <div className="flex gap-3 mt-1.5">
+              {colorPresets.map((preset) => (
+                <button
+                  key={preset.hex}
+                  onClick={() => onSelectColor?.(preset.hex)}
+                  className={`w-6 h-6 rounded-full border transition-all flex items-center justify-center cursor-pointer ${
+                    selectedColor === preset.hex
+                      ? 'border-petrol dark:border-white scale-105 shadow-sm'
+                      : 'border-transparent shadow-sm'
+                  }`}
+                  style={{ backgroundColor: preset.hex }}
+                >
+                  {selectedColor === preset.hex && (
+                    <Check className="w-3 h-3 text-white" strokeWidth={3} />
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </motion.div>

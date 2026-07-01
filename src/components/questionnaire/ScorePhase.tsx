@@ -68,7 +68,7 @@ export const ScorePhase = () => {
     <motion.div
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
-      className="flex flex-col items-center w-full h-full px-4"
+      className="flex flex-col items-center w-full h-auto px-4"
     >
       {/* Title — no subtitle per request */}
       <motion.h2
@@ -169,8 +169,8 @@ export const ScorePhase = () => {
       {/* Divider */}
       <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-gray-200 dark:via-white/10 to-transparent mb-1 shrink-0" />
 
-      {/* Score Rows — flat list, no progress bars */}
-      <div className="w-full flex-1 min-h-0 overflow-y-auto">
+      {/* Score Rows — flat list, grows naturally */}
+      <div className="w-full pb-6">
         <ScoreRow label={t('Expérience')} score={90} delay={0.4} />
         <ScoreRow label={t('Compétences')} score={85} delay={0.5} />
         <ScoreRow label={t('Formation')} score={80} delay={0.6} />

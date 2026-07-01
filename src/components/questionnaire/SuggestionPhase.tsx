@@ -182,40 +182,40 @@ export const SuggestionPhase: React.FC<SuggestionPhaseProps> = ({ onSubmit }) =>
       className="flex flex-col w-full h-full"
     >
       {/* Header: Image + Title + Switch */}
-      <div className="flex items-center justify-between w-full mb-6 mt-0 shrink-0 border-b border-gray-100 dark:border-white/5 pb-4">
-        <div className="flex items-center gap-4 min-w-0">
-          {/* AI Image — larger */}
+      <div className="flex items-center justify-between w-full mb-4 mt-0 shrink-0 border-b border-gray-100 dark:border-white/5 pb-2.5">
+        <div className="flex items-center gap-3 min-w-0">
+          {/* AI Image — compact */}
           <motion.div
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.4, ease: "easeOut" }}
-            className="relative w-20 h-20 shrink-0"
+            className="relative w-12 h-12 shrink-0"
           >
             <Image
               src="/images/suggestions IA.png"
               alt="Robot IA"
               fill
-              sizes="80px"
+              sizes="48px"
               className="object-contain"
             />
           </motion.div>
 
           {/* Title + Subtitle */}
-          <div className="flex flex-col min-w-0">
+          <div className="flex flex-col min-w-0 text-left">
             <motion.h2
               initial={{ opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="text-2xl md:text-3xl font-extrabold text-petrol dark:text-gray-100 flex items-center gap-2 leading-tight"
+              className="text-lg md:text-xl font-extrabold text-petrol dark:text-gray-100 flex items-center gap-1.5 leading-tight"
             >
-              {t('Suggestions IA')} <Sparkles className="w-5 h-5 text-gold shrink-0 animate-pulse" />
+              {t('Suggestions IA')} <Sparkles className="w-4.5 h-4.5 text-gold shrink-0 animate-pulse" />
             </motion.h2>
             <motion.p
               initial={{ opacity: 0, y: 3 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="text-[13px] md:text-sm text-gray-400 dark:text-gray-500 font-medium leading-snug max-w-[95%] mt-1"
-              dangerouslySetInnerHTML={{ __html: t("Nos suggestions pour améliorer chaque<br />section de votre CV") }}
+              className="text-[11px] md:text-xs text-gray-400 dark:text-gray-500 font-medium leading-normal max-w-[95%] mt-0.5"
+              dangerouslySetInnerHTML={{ __html: t("Nos suggestions pour améliorer chaque section de votre CV") }}
             />
           </div>
         </div>
@@ -244,7 +244,7 @@ export const SuggestionPhase: React.FC<SuggestionPhaseProps> = ({ onSubmit }) =>
 
                 <button
                   onClick={() => setActiveTab('avant')}
-                  className={`relative z-10 px-5 py-2 rounded-full text-xs font-bold transition-colors duration-200 ${
+                  className={`relative z-10 px-4 py-1.5 rounded-full text-[11px] font-bold transition-colors duration-200 ${
                     activeTab === 'avant'
                       ? 'text-petrol dark:text-white'
                       : 'text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300'
@@ -255,14 +255,14 @@ export const SuggestionPhase: React.FC<SuggestionPhaseProps> = ({ onSubmit }) =>
 
                 <button
                   onClick={() => setActiveTab('apres')}
-                  className={`relative z-10 px-5 py-2 rounded-full text-xs font-bold transition-colors duration-200 flex items-center gap-1.5 ${
+                  className={`relative z-10 px-4 py-1.5 rounded-full text-[11px] font-bold transition-colors duration-200 flex items-center gap-1 ${
                     activeTab === 'apres'
                       ? 'text-petrol dark:text-gold'
                       : 'text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300'
                   }`}
                 >
                   {t('Après')}
-                  <Sparkles className={`w-3.5 h-3.5 transition-colors duration-200 ${
+                  <Sparkles className={`w-3 h-3 transition-colors duration-200 ${
                     activeTab === 'apres' ? 'text-gold' : 'text-gray-300 dark:text-gray-600'
                   }`} />
                 </button>

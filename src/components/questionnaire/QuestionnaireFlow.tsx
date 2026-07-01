@@ -29,6 +29,7 @@ export const QuestionnaireFlow = () => {
   const [currentStep, setCurrentStep] = useState(1);
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [selectedTemplate, setSelectedTemplate] = useState<string>('professionnel');
+  const [selectedColor, setSelectedColor] = useState<string>('#0E5A6F');
   const [inputText, setInputText] = useState("");
   const [messages, setMessages] = useState<MessageProps[]>([]);
   const [micLocked, setMicLocked] = useState(false);
@@ -490,6 +491,8 @@ export const QuestionnaireFlow = () => {
                       onSelect={(id: string) => setSelectedTemplate(id)}
                       selectedTemplate={selectedTemplate}
                       onSubmit={handlePhase4Submit}
+                      selectedColor={selectedColor}
+                      onSelectColor={setSelectedColor}
                     />
                   </div>
                 ) : currentPhase >= 5 ? (
@@ -499,6 +502,7 @@ export const QuestionnaireFlow = () => {
                       onRestart={handleRestart}
                       selectedTemplate={selectedTemplate}
                       answers={answers}
+                      selectedColor={selectedColor}
                     />
                   </div>
                 ) : (
@@ -516,11 +520,11 @@ export const QuestionnaireFlow = () => {
                   >
                     <button
                       onClick={handlePhase3Submit}
-                      className="w-80 flex items-center justify-between bg-petrol hover:bg-petrol/90 dark:bg-white/10 dark:hover:bg-white/15 dark:backdrop-blur-xl text-white rounded-full p-1.5 pl-7 shadow-lg dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)] border border-transparent dark:border-white/10 transition-all duration-300 hover:scale-[1.02]"
+                      className="w-64 flex items-center justify-between bg-petrol hover:bg-petrol/90 dark:bg-white/10 dark:hover:bg-white/15 dark:backdrop-blur-xl text-white rounded-full p-1 pl-5 shadow-md dark:shadow-[0_4px_20px_rgba(0,0,0,0.25)] border border-transparent dark:border-white/10 transition-all duration-300 hover:scale-[1.02]"
                     >
-                      <span className="font-bold text-[17px]">{t('Choisir le modèle de CV')}</span>
-                      <div className="w-12 h-12 bg-gradient-to-br from-gold to-yellow-400 rounded-full flex items-center justify-center shadow-md">
-                        <ArrowRight className="w-6 h-6 text-white" />
+                      <span className="font-bold text-xs">{t('Choisir le modèle de CV')}</span>
+                      <div className="w-9 h-9 bg-gradient-to-br from-gold to-yellow-400 rounded-full flex items-center justify-center shadow-sm">
+                        <ArrowRight className="w-4.5 h-4.5 text-white" />
                       </div>
                     </button>
                   </motion.div>
@@ -645,6 +649,8 @@ export const QuestionnaireFlow = () => {
             <TemplatePhase
               onSelect={(id: string) => setSelectedTemplate(id)}
               selectedTemplate={selectedTemplate}
+              selectedColor={selectedColor}
+              onSelectColor={setSelectedColor}
             />
           )}
 
@@ -665,6 +671,7 @@ export const QuestionnaireFlow = () => {
               onRestart={handleRestart} 
               selectedTemplate={selectedTemplate}
               answers={answers}
+              selectedColor={selectedColor}
             />
           )}
         </div>
